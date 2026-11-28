@@ -1,0 +1,106 @@
+{
+  "configVersion": 1,
+  "timestamp": 1795880875059,
+  "index": "/dragonBall/index.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/dragonBall/favicon.ico",
+        "/dragonBall/index.html",
+        "/dragonBall/main-RRFPGP35.js",
+        "/dragonBall/manifest.webmanifest",
+        "/dragonBall/styles-FZJT66Y4.css"
+      ],
+      "patterns": []
+    },
+    {
+      "name": "assets",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/dragonBall/icons/icon-128x128.png",
+        "/dragonBall/icons/icon-144x144.png",
+        "/dragonBall/icons/icon-152x152.png",
+        "/dragonBall/icons/icon-192x192.png",
+        "/dragonBall/icons/icon-384x384.png",
+        "/dragonBall/icons/icon-512x512.png",
+        "/dragonBall/icons/icon-72x72.png",
+        "/dragonBall/icons/icon-96x96.png"
+      ],
+      "patterns": []
+    }
+  ],
+  "dataGroups": [
+    {
+      "name": "dragonball-api-data",
+      "patterns": [
+        "https:\\/\\/dragonball-api\\.com\\/api\\/.*"
+      ],
+      "strategy": "freshness",
+      "maxSize": 50,
+      "maxAge": 604800000,
+      "timeoutMs": 5000,
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "version": 1
+    },
+    {
+      "name": "dragonball-api-images",
+      "patterns": [
+        "https:\\/\\/dragonball-api\\.com\\/characters\\/.*",
+        "https:\\/\\/dragonball-api\\.com\\/images\\/.*"
+      ],
+      "strategy": "performance",
+      "maxSize": 100,
+      "maxAge": 2592000000,
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "version": 1
+    }
+  ],
+  "hashTable": {
+    "/dragonBall/favicon.ico": "9c39f434fe1261f68c5e3eefdf734630d99c5670",
+    "/dragonBall/icons/icon-128x128.png": "f912963bdc6d5a38d8f1dd0afbaab2ce8d657acb",
+    "/dragonBall/icons/icon-144x144.png": "b155fd5f2fd5d2ea7760721063003c4cd95fd783",
+    "/dragonBall/icons/icon-152x152.png": "eae6e0f0c8afb8aaae339e2a569b43e9238e5e6c",
+    "/dragonBall/icons/icon-192x192.png": "15c4180454633880d98674aa7394656196c91584",
+    "/dragonBall/icons/icon-384x384.png": "94a915751ef6c9282df9aea405ad679230631814",
+    "/dragonBall/icons/icon-512x512.png": "1de182f76f7329dfa8f9fcdd1fdcdd695bea6a99",
+    "/dragonBall/icons/icon-72x72.png": "aa88a6096bd973be7f6d7a5489bfa6bc2463f8c4",
+    "/dragonBall/icons/icon-96x96.png": "7fb8f59c30ce2ff12c700321a0b39e14b3dc8f95",
+    "/dragonBall/index.html": "ff986450e16b637af7a034c6aebb3595aee8412b",
+    "/dragonBall/main-RRFPGP35.js": "b7b9ba35903ee61f5a730f3e2cbe7ed14b4a536e",
+    "/dragonBall/manifest.webmanifest": "12549a176c5a01d8eac91dcffe0203fbd2c25378",
+    "/dragonBall/styles-FZJT66Y4.css": "1edd78659053fdbc300c304b6347a736c63b73fe"
+  },
+  "navigationUrls": [
+    {
+      "positive": true,
+      "regex": "^\\/.*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*\\.[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*\\/.*$"
+    }
+  ],
+  "navigationRequestStrategy": "performance"
+}
