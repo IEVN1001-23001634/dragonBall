@@ -1,0 +1,203 @@
+<div class="app-shell">
+  <header class="hero-header">
+    <div class="hero-content">
+      <span class="badge-api">API REST · PWA</span>
+      <h1>Enciclopedia Dragon Ball</h1>
+      <p>Explora los personajes, sus niveles de Ki, raza y afiliación directamente desde la API oficial.</p>
+    </div>
+  </header>
+
+  <section class="controls-bar" aria-label="Filtros de personajes">
+    <div class="control-group search-group">
+      <label for="search-input">Buscar personaje o afiliación</label>
+      <input
+        #searchInput
+        id="search-input"
+        type="search"
+        placeholder="Ej. Goku, Vegeta, Z Fighter..."
+        [value]="searchTerm()"
+        (input)="onSearchChange(searchInput.value)"
+      />
+    </div>
+
+    <div class="control-group">
+      <label for="race-select">Filtrar por raza</label>
+      <select
+        #raceSelect
+        id="race-select"
+        [value]="selectedRace()"
+        (change)="onRaceChange(raceSelect.value)"
+      >
+        @for (race of races(); track race) {
+          <option [value]="race">{{ race }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="control-actions">
+      <button type="button" class="btn-secondary" (click)="toggleImages()">
+        {{ showImages() ? 'Ocultar imágenes' : 'Mostrar imágenes' }}
+      </button>
+
+      @if (searchTerm() || selectedRace() !== 'Todas') {
+        <button type="button" class="btn-ghost" (click)="clearFilters()">
+          Limpiar
+        </button>
+      }
+    </div>
+  </section>
+
+  <div class="status-strip">
+    <span>
+      Mostrando <strong>{{ paginatedCharacters().length }}</strong> de
+      <strong>{{ filteredCharacters().length }}</strong> personajes
+    </span>
+    <span>Página {{ currentPage() }} de {{ totalPages() }}</span>
+  </div>
+
+  @if (loading()) {
+    <div class="state-box">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Cargando guerreros desde la API...</p>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="state-box error-box">
+      <p>{{ errorMessage() }}</p>
+      <button type="button" class="btn-primary" (click)="loadCharacters()">
+        Reintentar
+      </button>
+    </div>
+  } @else if (paginatedCharacters().length === 0) {
+    <div class="state-box">
+      <p>No se encontraron personajes con los filtros actuales.</p>
+      <button type="button" class="btn-primary" (click)="clearFilters()">
+        Ver todos los personajes
+      </button>
+    </div>
+  } @else {
+    <main class="cards-grid">
+      @for (character of paginatedCharacters(); track character.id) {
+        <article class="character-card">
+          @if (showImages()) {
+            <div class="card-media">
+              <img
+                [src]="character.image"
+                [alt]="character.name"
+                loading="lazy"
+              />
+              <span class="race-pill">{{ character.race || 'Desconocida' }}</span>
+            </div>
+          }
+
+          <div class="card-body">
+            <div class="card-title-row">
+              <h2>{{ character.name }}</h2>
+              @if (!showImages()) {
+                <span class="race-pill inline-pill">{{ character.race || 'Desconocida' }}</span>
+              }
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="stat-label">Ki base</span>
+                <span class="stat-value">{{ character.ki || 'N/D' }}</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Ki máximo</span>
+                <span class="stat-value">{{ character.maxKi || 'N/D' }}</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Género</span>
+                <span class="stat-value">{{ character.gender || 'N/D' }}</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Afiliación</span>
+                <span class="stat-value">{{ character.affiliation || 'N/D' }}</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="btn-primary card-btn"
+              (click)="openDetail(character)"
+            >
+              Ver ficha completa
+            </button>
+          </div>
+        </article>
+      }
+    </main>
+
+    @if (totalPages() > 1) {
+      <nav class="pagination" aria-label="Paginación de personajes">
+        <button
+          type="button"
+          class="btn-secondary"
+          [disabled]="currentPage() === 1"
+          (click)="previousPage()"
+        >
+          Anterior
+        </button>
+
+        <span class="page-indicator">
+          {{ currentPage() }} / {{ totalPages() }}
+        </span>
+
+        <button
+          type="button"
+          class="btn-secondary"
+          [disabled]="currentPage() === totalPages()"
+          (click)="nextPage()"
+        >
+          Siguiente
+        </button>
+      </nav>
+    }
+  }
+</div>
+
+@if (selectedCharacter(); as char) {
+  <div class="modal-backdrop" (click)="closeDetail()">
+    <div
+      class="modal-card"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="'Ficha de ' + char.name"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        type="button"
+        class="modal-close"
+        aria-label="Cerrar ficha"
+        (click)="closeDetail()"
+      >
+        ✕
+      </button>
+
+      <div class="modal-layout">
+        @if (showImages()) {
+          <div class="modal-image-box">
+            <img [src]="char.image" [alt]="char.name" />
+          </div>
+        }
+
+        <div class="modal-info">
+          <span class="race-pill inline-pill">{{ char.race || 'Desconocida' }}</span>
+          <h2>{{ char.name }}</h2>
+
+          <div class="modal-meta">
+            <div><strong>Ki base:</strong> {{ char.ki || 'N/D' }}</div>
+            <div><strong>Ki máximo:</strong> {{ char.maxKi || 'N/D' }}</div>
+            <div><strong>Género:</strong> {{ char.gender || 'N/D' }}</div>
+            <div><strong>Afiliación:</strong> {{ char.affiliation || 'N/D' }}</div>
+          </div>
+
+          <div class="modal-description">
+            <h3>Descripción</h3>
+            <p>{{ char.description || 'Sin descripción disponible.' }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}
